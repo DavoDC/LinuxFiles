@@ -43,8 +43,8 @@ xset_ xfce4-power-manager $P/inactivity-on-ac uint 14
 xset_ xfce4-power-manager $P/lid-action-on-ac uint 0
 xset_ xfce4-power-manager $P/logind-handle-lid-switch bool false
 
-echo "== Shortcuts: Ctrl+Shift+S screenshot, Ctrl +/- terminal zoom"
-xset_ xfce4-keyboard-shortcuts '/commands/custom/<Primary><Shift>s' string "xfce4-screenshooter -r -c"
+echo "== Shortcuts: Win+Shift+S screenshot, Ctrl +/- terminal zoom"
+xset_ xfce4-keyboard-shortcuts '/commands/custom/<Super><Shift>s' string "xfce4-screenshooter -r -c"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/Print' string "xfce4-screenshooter -f -c"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/<Shift>Print' string "xfce4-screenshooter -r -c"
 xset_ xfce4-panel /panels/panel-1/size uint 48

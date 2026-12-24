@@ -9,7 +9,7 @@
 - Trade-off accepted: any program running as me can get root, and an unlocked machine is open to anyone.
 
 ## Keys
-- Ctrl+Shift+S takes a region screenshot (script). This overrides "Save As" in apps.
+- Win+Shift+S takes a region screenshot straight to the clipboard, as on Windows (script).
 - Ctrl+= / Ctrl+Shift+= zoom in, Ctrl+minus zoom out, Ctrl+0 reset in the terminal (script).
 
 ## Claude Code
