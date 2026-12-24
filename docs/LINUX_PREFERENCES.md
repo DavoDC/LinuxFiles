@@ -1,0 +1,25 @@
+# How I like my Linux system (Mint XFCE)
+
+`bash Scripts/MINT_XFCE_SETUP.sh` applies everything marked (script).
+
+## Passwords
+- The login screen is the only place I type a password. No prompts for sudo, updates or admin dialogs (script).
+- No screen lock after sleep, lid close or screensaver (script).
+- I want to see my password at the login screen: click the password box and an eye appears on the left, or press Alt+F8. Built into slick-greeter, nothing to install.
+- Trade-off accepted: any program running as me can get root, and an unlocked machine is open to anyone.
+
+## Keys
+- Ctrl+Shift+S takes a region screenshot (script). This overrides "Save As" in apps.
+- Ctrl+= / Ctrl+Shift+= zoom in, Ctrl+minus zoom out, Ctrl+0 reset in the terminal (script).
+
+## Claude Code
+- `start_claude` alias (dotfiles) and a "Claude" desktop shortcut that opens a terminal with it (script).
+
+## Machine
+- Stays awake on AC power, including with the lid closed (script).
+- git and Node 24 installed (script).
+- Optional key-only SSH and static wired address, set in `~/.linux_setup.env`, never committed (script).
+
+## How setup work should be done
+- Every change to a machine goes into a script in `Scripts/`, safe to re-run, so the next machine is set up automatically.
+- Just do the fix, then show it working. Don't only explain it.

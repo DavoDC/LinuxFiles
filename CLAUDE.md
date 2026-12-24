@@ -54,3 +54,7 @@ As of the latest edit, the alias passes `--source=bashrc` to the launcher script
 ## Cross-reference
 
 The actual launcher menu script, its `--source=<bashrc|shortcut>` diagnostic flag, and its timing/logging behavior live in a separate private workspace repo, not in this repo. This repo only owns the alias definition and the deploy mechanism described above.
+
+## Linux machine setup
+
+Read `docs/LINUX_PREFERENCES.md` and `docs/LINUX_LEARNINGS.md` before changing a Linux machine. After any change, update the script in `Scripts/` and add what you learned to those docs.
