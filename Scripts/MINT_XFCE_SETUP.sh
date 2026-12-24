@@ -183,13 +183,14 @@ fi
 chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
 
-echo "== GitHub Desktop Plus shortcuts: desktop and taskbar"
-APP=/usr/share/applications/desktop-plus.desktop
-D="$(xdg-user-dir DESKTOP)/desktop-plus.desktop"
+echo "== Desktop and taskbar shortcuts: GitHub Desktop Plus, Chrome"
+q() { xfconf-query -c xfce4-panel "$@"; }
+for name in desktop-plus google-chrome; do
+APP=/usr/share/applications/$name.desktop
+D="$(xdg-user-dir DESKTOP)/$name.desktop"
 cp "$APP" "$D"; chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
-q() { xfconf-query -c xfce4-panel "$@"; }
-if q -p /panels/panel-1/plugin-ids >/dev/null 2>&1 && ! ls "$HOME"/.config/xfce4/panel/launcher-*/desktop-plus.desktop >/dev/null 2>&1; then
+if q -p /panels/panel-1/plugin-ids >/dev/null 2>&1 && ! ls "$HOME"/.config/xfce4/panel/launcher-*/$name.desktop >/dev/null 2>&1; then
   mapfile -t ids < <(q -p /panels/panel-1/plugin-ids | grep -E '^[0-9]+$')
   new=1; while q -p "/plugins/plugin-$new" >/dev/null 2>&1; do new=$((new+1)); done
   at=0
@@ -201,10 +202,11 @@ if q -p /panels/panel-1/plugin-ids >/dev/null 2>&1 && ! ls "$HOME"/.config/xfce4
   mkdir -p "$HOME/.config/xfce4/panel/launcher-$new"
   cp "$APP" "$HOME/.config/xfce4/panel/launcher-$new/"
   q -p "/plugins/plugin-$new" -n -t string -s launcher
-  q -p "/plugins/plugin-$new/items" -n -a -t string -s desktop-plus.desktop
+  q -p "/plugins/plugin-$new/items" -n -a -t string -s $name.desktop
   args=(); for id in "${ids[@]}"; do args+=(-t int -s "$id"); done
   q -p /panels/panel-1/plugin-ids -a "${args[@]}"
 fi
+done
 
 echo "== Reload the desktop so shortcuts take effect"
 if [ -n "${DISPLAY:-}" ]; then
