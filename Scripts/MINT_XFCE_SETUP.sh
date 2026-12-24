@@ -48,7 +48,17 @@ xset_ xfce4-keyboard-shortcuts '/commands/custom/<Super><Shift>s' string "xfce4-
 xset_ xfce4-keyboard-shortcuts '/commands/custom/Print' string "xfce4-screenshooter -f -c"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/<Shift>Print' string "xfce4-screenshooter -r -c"
 xset_ xfce4-panel /panels/panel-1/size uint 48
-xset_ xfce4-panel /panels/panel-1/icon-size uint 36
+xset_ xfce4-panel /panels/panel-1/icon-size uint 28
+T=$(xfconf-query -c xfce4-panel -lv | awk '$2=="systray"{print $1; exit}')
+xset_ xfce4-panel $T/icon-size uint 22
+xset_ xsettings /Net/ThemeName string Mint-Y-Dark-Aqua
+xset_ xfwm4 /general/theme string Mint-Y-Dark-Aqua
+C=$(xfconf-query -c xfce4-panel -lv | awk '$2=="clock"{print $1; exit}')
+xset_ xfce4-panel $C/digital-time-font string 'Sans 13'
+xset_ xfce4-panel $C/digital-date-font string 'Sans 11'
+xset_ xfce4-panel $C/digital-time-format string '%-I:%M %p'
+xset_ xfce4-panel $C/digital-date-format string '%a %d/%m/%Y'
+mkdir -p ~/.config/gtk-3.0; grep -qF '.xfce4-panel {' ~/.config/gtk-3.0/gtk.css 2>/dev/null || echo '.xfce4-panel { font-size: 13pt; }' >> ~/.config/gtk-3.0/gtk.css
 mkdir -p ~/.config/xfce4/terminal
 A=~/.config/xfce4/terminal/accels.scm
 touch "$A"
