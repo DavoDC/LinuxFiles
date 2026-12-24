@@ -11,6 +11,11 @@
 ## Keys
 - Win+Shift+S takes a region screenshot straight to the clipboard, as on Windows (script).
 - Ctrl+= / Ctrl+Shift+= zoom in, Ctrl+minus zoom out, Ctrl+0 reset in the terminal (script).
+- Win+D shows the desktop, Win+Left/Right tiles, Win+Up maximises, Win+Down minimises, a lone Win tap opens the menu (script). Check with `bash Scripts/CHECK_XFCE_HOTKEYS.sh`.
+
+## Look
+- Dark theme, taller taskbar with larger icons and labels, readable tray icons, clock as `6:35 PM` over `Thu 24/12/2026` (script).
+- A terminal window title follows the running program (the Claude session name), never a fixed title (script).
 
 ## Claude Code
 - `start_claude` alias (dotfiles) and a "Claude" desktop shortcut that opens a terminal with it (script).

@@ -8,3 +8,9 @@
 - **First sudo change with no password rule yet:** `pkexec` shows a desktop password box, which works from a session with no terminal input.
 - **Claude Code installer** puts `claude` in `~/.local/bin`; `.profile` adds it to PATH.
 - **Dotfile deploy** needs this repo at `~/GitHubRepos/LinuxFiles`. Originals are moved to `~/originalDotFiles`.
+- **A `Super_L` shortcut in XFCE grabs the keyboard** and breaks Win+key combos. Bind the menu to Ctrl+Esc and let `xcape` send that on a lone Win tap. Restart xfsettingsd and xfwm4 afterwards.
+- **xfwm4 keeps one key per action.** Remove the stock binding (Ctrl+Alt+D) before adding Win+D.
+- **Synthetic key tests type into the focused window** when the shortcut fails. Run `CHECK_XFCE_HOTKEYS.sh` only while nobody is typing.
+- **A faint grey Bluetooth tray icon means the radio is off** (blueman draws it at 30% opacity). A user icon override in `~/.local/share/icons/hicolor` fixes it; systray `square-icons` centres it.
+- **XFCE cannot draw an `.ico` that embeds a PNG.** Convert it to a plain PNG for desktop shortcuts.
+- **`xfce4-terminal --title` can pin the title**, hiding the one the program sets.

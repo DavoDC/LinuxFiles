@@ -43,14 +43,26 @@ xset_ xfce4-power-manager $P/inactivity-on-ac uint 14
 xset_ xfce4-power-manager $P/lid-action-on-ac uint 0
 xset_ xfce4-power-manager $P/logind-handle-lid-switch bool false
 
-echo "== Shortcuts: Win+Shift+S screenshot, Ctrl +/- terminal zoom"
+echo "== Windows shortcuts: Win+Shift+S, Win+D, Win+arrows; Ctrl +/- terminal zoom"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/<Super><Shift>s' string "xfce4-screenshooter -r -c"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/Print' string "xfce4-screenshooter -f -c"
 xset_ xfce4-keyboard-shortcuts '/commands/custom/<Shift>Print' string "xfce4-screenshooter -r -c"
+K=xfce4-keyboard-shortcuts
+# xfwm4 keeps only one key per action: remove the stock one or Win+D never registers.
+for k in '<Primary><Alt>d' '<Control><Alt>d'; do xfconf-query -c $K -p "/xfwm4/custom/$k" -r 2>/dev/null || true; done
+for pair in '<Super>d=show_desktop_key' '<Super>Left=tile_left_key' '<Super>Right=tile_right_key' '<Super>Up=maximize_window_key' '<Super>Down=hide_window_key'; do
+  xset_ $K "/xfwm4/custom/${pair%=*}" string "${pair#*=}"
+done
+# A plain Super_L binding grabs the keyboard and breaks Win+D etc. xcape sends Ctrl+Esc on a lone Win tap instead.
+xfconf-query -c $K -p /commands/custom/Super_L -r 2>/dev/null || true
+xset_ $K '/commands/custom/<Primary>Escape' string xfce4-popup-whiskermenu
+printf '[Desktop Entry]\nType=Application\nName=Win key menu\nExec=xcape -e "Super_L=Control_L|Escape"\n' > ~/.config/autostart/xcape-winkey.desktop
 xset_ xfce4-panel /panels/panel-1/size uint 48
 xset_ xfce4-panel /panels/panel-1/icon-size uint 28
 T=$(xfconf-query -c xfce4-panel -lv | awk '$2=="systray"{print $1; exit}')
 xset_ xfce4-panel $T/icon-size uint 22
+xset_ xfce4-panel $T/symbolic-icons bool true
+xset_ xfce4-panel $T/square-icons bool true
 xset_ xsettings /Net/ThemeName string Mint-Y-Dark-Aqua
 xset_ xfwm4 /general/theme string Mint-Y-Dark-Aqua
 C=$(xfconf-query -c xfce4-panel -lv | awk '$2=="clock"{print $1; exit}')
@@ -73,7 +85,7 @@ R
 
 echo "== Packages: git, openssh-server, Node 24 (NodeSource repo)"
 sudo apt-get update
-sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest xclip
+sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest xclip xdotool xcape
 if ! node -v 2>/dev/null | grep -q '^v24\.'; then
   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/nodesource.gpg
   echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list >/dev/null
@@ -110,6 +122,13 @@ if [ ! -L ~/.bashrc ]; then
   (cd "$REPO/Dotfiles" && bash CONFIGURE_DOTFILES.sh --configure --yes)
 fi
 
+echo "== Bluetooth tray icon: readable when Bluetooth is off"
+S=$(find /usr/share/icons/Adwaita -name bluetooth-disabled-symbolic.svg | head -1)
+H=~/.local/share/icons/hicolor/scalable/status; mkdir -p "$H"
+for n in blueman-disabled blueman-disabled-symbolic; do
+  sed -E "s/#(2e3436|222222|222)/#dfdfdf/g" "$S" > "$H/$n.svg"
+done
+
 echo "== Claude desktop shortcut"
 D="$(xdg-user-dir DESKTOP)/Claude.desktop"
 cat > "$D" <<'R'
@@ -117,7 +136,7 @@ cat > "$D" <<'R'
 Type=Application
 Name=Claude
 Comment=Open a terminal running Claude Code
-Exec=xfce4-terminal --title=Claude -x bash -ic "start_claude; exec bash"
+Exec=xfce4-terminal -x bash -ic "start_claude; exec bash"
 Icon=utilities-terminal
 Terminal=false
 R
@@ -129,4 +148,11 @@ fi
 chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
 
+echo "== Reload the desktop so shortcuts take effect"
+if [ -n "${DISPLAY:-}" ]; then
+  setsid -f xfsettingsd --replace >/dev/null 2>&1; sleep 3
+  pgrep -x xcape >/dev/null || setsid -f xcape -e "Super_L=Control_L|Escape"
+  setsid -f xfwm4 --replace >/dev/null 2>&1
+  xfce4-panel -r
+fi
 echo "== Done"
