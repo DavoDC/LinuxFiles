@@ -737,6 +737,7 @@ awk 'NR == 1 || NR == 2 {print $0} NR > 2 { $2 = $2 / (1024*1024*1024) " GB"; if
 
 
 ### Start Claude Code (Linux). Set CLAUDE_WORKDIR in ~/.bashrc_local to pick the folder.
+[[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || PATH="$HOME/.local/bin:$PATH"
 alias start_claude='cd "${CLAUDE_WORKDIR:-$HOME}" && claude'
 
 
