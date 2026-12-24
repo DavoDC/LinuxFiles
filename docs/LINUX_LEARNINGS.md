@@ -13,4 +13,4 @@
 - **Synthetic key tests type into the focused window** when the shortcut fails. Run `CHECK_XFCE_HOTKEYS.sh` only while nobody is typing.
 - **A faint grey Bluetooth tray icon means the radio is off** (blueman draws it at 30% opacity). A user icon override in `~/.local/share/icons/hicolor` fixes it; systray `square-icons` centres it.
 - **XFCE cannot draw an `.ico` that embeds a PNG.** Convert it to a plain PNG for desktop shortcuts.
-- **`xfce4-terminal --title` can pin the title**, hiding the one the program sets.
+- **`xfce4-terminal --title` pins the title** and hides the one the program sets. Never pass it; windows opened that way keep it until reopened.

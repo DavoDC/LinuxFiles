@@ -28,3 +28,4 @@
 ## How setup work should be done
 - Every change to a machine goes into a script in `Scripts/`, safe to re-run, so the next machine is set up automatically.
 - Just do the fix, then show it working. Don't only explain it.
+- **GitHub:** `gh` installed, and the script offers `gh auth login` when you are not logged in (script).

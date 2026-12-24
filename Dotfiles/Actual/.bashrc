@@ -102,7 +102,7 @@ if ! shopt -oq posix; then
 fi
 
 # Change left part of shell commands
-export PS1='\[\033[01;32m\]\u@\h\[\033[00m\] ../\W: '
+export PS1='\[\e]0;\W\a\]\[\033[01;32m\]\u@\h\[\033[00m\] ../\W: '
 
 # Detect current operating system and set variables accordingly
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
