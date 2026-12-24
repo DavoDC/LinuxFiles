@@ -210,6 +210,7 @@ done
 
 echo "== Chrome is the default browser"
 xdg-settings set default-web-browser google-chrome.desktop
+xdg-mime default google-chrome.desktop x-scheme-handler/http x-scheme-handler/https text/html
 mkdir -p "$HOME/.config/xfce4"
 H="$HOME/.config/xfce4/helpers.rc"; touch "$H"
 sed -i '/^WebBrowser=/d' "$H"; echo "WebBrowser=google-chrome" >> "$H"
