@@ -44,7 +44,11 @@ xset_ xfce4-power-manager $P/lid-action-on-ac uint 0
 xset_ xfce4-power-manager $P/logind-handle-lid-switch bool false
 
 echo "== Shortcuts: Ctrl+Shift+S screenshot, Ctrl +/- terminal zoom"
-xset_ xfce4-keyboard-shortcuts '/commands/custom/<Primary><Shift>s' string "xfce4-screenshooter -r"
+xset_ xfce4-keyboard-shortcuts '/commands/custom/<Primary><Shift>s' string "xfce4-screenshooter -r -c"
+xset_ xfce4-keyboard-shortcuts '/commands/custom/Print' string "xfce4-screenshooter -f -c"
+xset_ xfce4-keyboard-shortcuts '/commands/custom/<Shift>Print' string "xfce4-screenshooter -r -c"
+xset_ xfce4-panel /panels/panel-1/size uint 48
+xset_ xfce4-panel /panels/panel-1/icon-size uint 36
 mkdir -p ~/.config/xfce4/terminal
 A=~/.config/xfce4/terminal/accels.scm
 touch "$A"
@@ -59,7 +63,7 @@ R
 
 echo "== Packages: git, openssh-server, Node 24 (NodeSource repo)"
 sudo apt-get update
-sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest
+sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest xclip
 if ! node -v 2>/dev/null | grep -q '^v24\.'; then
   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/nodesource.gpg
   echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list >/dev/null
@@ -109,8 +113,8 @@ Terminal=false
 R
 I="$REPO/../claude-launchpad/assets/claude-icon.ico"
 if [ -f "$I" ]; then
-  mkdir -p ~/.local/share/icons; cp "$I" ~/.local/share/icons/claude.ico
-  sed -i "s#^Icon=.*#Icon=$HOME/.local/share/icons/claude.ico#" "$D"
+  mkdir -p ~/.local/share/icons; tail -c +23 "$I" > ~/.local/share/icons/claude.png
+  sed -i "s#^Icon=.*#Icon=$HOME/.local/share/icons/claude.png#" "$D"
 fi
 chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
