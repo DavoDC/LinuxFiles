@@ -85,7 +85,7 @@ R
 
 echo "== Packages: git, openssh-server, Node 24 (NodeSource repo)"
 sudo apt-get update
-sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest xclip xdotool xcape gh
+sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest kitty xclip xdotool xcape gh
 if [ -t 0 ] && ! gh auth status >/dev/null 2>&1; then
   echo "== GitHub login (needed to clone private repos and push)"
   gh auth login -h github.com -p https -w && gh auth setup-git
