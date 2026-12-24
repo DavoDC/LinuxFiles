@@ -208,6 +208,12 @@ if q -p /panels/panel-1/plugin-ids >/dev/null 2>&1 && ! ls "$HOME"/.config/xfce4
 fi
 done
 
+echo "== Chrome is the default browser"
+xdg-settings set default-web-browser google-chrome.desktop
+mkdir -p "$HOME/.config/xfce4"
+H="$HOME/.config/xfce4/helpers.rc"; touch "$H"
+sed -i '/^WebBrowser=/d' "$H"; echo "WebBrowser=google-chrome" >> "$H"
+
 echo "== Reload the desktop so shortcuts take effect"
 if [ -n "${DISPLAY:-}" ]; then
   setsid -f xfsettingsd --replace >/dev/null 2>&1; sleep 3
