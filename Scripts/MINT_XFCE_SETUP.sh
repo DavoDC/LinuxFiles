@@ -107,6 +107,13 @@ if ! dpkg -s desktop-plus >/dev/null 2>&1; then
   sudo apt-get -o DPkg::Lock::Timeout=540 install -y desktop-plus
 fi
 
+echo "== Google Chrome"
+if ! dpkg -s google-chrome-stable >/dev/null 2>&1; then
+  curl -fsSL -o "$tmp/chrome.deb" https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+  chmod 755 "$tmp"
+  sudo apt-get -o DPkg::Lock::Timeout=540 install -y "$tmp/chrome.deb"
+fi
+
 echo "== Full speed: performance power profile, NVIDIA driver if the machine has an NVIDIA GPU"
 if command -v powerprofilesctl >/dev/null; then
   powerprofilesctl set performance || echo "no performance profile on this machine"
@@ -175,6 +182,29 @@ if [ -f "$I" ]; then
 fi
 chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
+
+echo "== GitHub Desktop Plus shortcuts: desktop and taskbar"
+APP=/usr/share/applications/desktop-plus.desktop
+D="$(xdg-user-dir DESKTOP)/desktop-plus.desktop"
+cp "$APP" "$D"; chmod +x "$D"
+gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
+q() { xfconf-query -c xfce4-panel "$@"; }
+if q -p /panels/panel-1/plugin-ids >/dev/null 2>&1 && ! ls "$HOME"/.config/xfce4/panel/launcher-*/desktop-plus.desktop >/dev/null 2>&1; then
+  mapfile -t ids < <(q -p /panels/panel-1/plugin-ids | grep -E '^[0-9]+$')
+  new=1; while q -p "/plugins/plugin-$new" >/dev/null 2>&1; do new=$((new+1)); done
+  at=0
+  for i in "${!ids[@]}"; do
+    [ "$(q -p "/plugins/plugin-${ids[$i]}")" = launcher ] && at=$((i+1))
+  done
+  [ "$at" -gt 0 ] || at=${#ids[@]}
+  ids=("${ids[@]:0:$at}" "$new" "${ids[@]:$at}")
+  mkdir -p "$HOME/.config/xfce4/panel/launcher-$new"
+  cp "$APP" "$HOME/.config/xfce4/panel/launcher-$new/"
+  q -p "/plugins/plugin-$new" -n -t string -s launcher
+  q -p "/plugins/plugin-$new/items" -n -a -t string -s desktop-plus.desktop
+  args=(); for id in "${ids[@]}"; do args+=(-t int -s "$id"); done
+  q -p /panels/panel-1/plugin-ids -a "${args[@]}"
+fi
 
 echo "== Reload the desktop so shortcuts take effect"
 if [ -n "${DISPLAY:-}" ]; then
