@@ -1,6 +1,6 @@
 #!/bin/bash
 # Linux Mint XFCE machine setup. Run as your normal user inside the desktop session.
-# Safe to re-run. Clone this repo to ~/LinuxFiles first.
+# Safe to re-run. Clone this repo to ~/GitHubRepos/LinuxFiles first.
 # NOTE: gives your user root without a password and turns off the screen lock.
 #
 # Optional machine-specific values go in ~/.linux_setup.env (never commit it):
@@ -107,6 +107,11 @@ Exec=xfce4-terminal --title=Claude -x bash -ic "start_claude; exec bash"
 Icon=utilities-terminal
 Terminal=false
 R
+I="$REPO/../claude-launchpad/assets/claude-icon.ico"
+if [ -f "$I" ]; then
+  mkdir -p ~/.local/share/icons; cp "$I" ~/.local/share/icons/claude.ico
+  sed -i "s#^Icon=.*#Icon=$HOME/.local/share/icons/claude.ico#" "$D"
+fi
 chmod +x "$D"
 gio set -t string "$D" metadata::xfce-exe-checksum "$(sha256sum "$D" | cut -d' ' -f1)"
 

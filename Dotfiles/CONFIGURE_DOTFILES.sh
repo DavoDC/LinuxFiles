@@ -5,7 +5,7 @@
 ########## VARIABLES
 
 # Name of the repo (folder) in which this script and the dotfiles are held
-linux_repo="LinuxFiles"
+linux_repo="GitHubRepos/LinuxFiles"
 
 # The directory in which this script is running
 script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"

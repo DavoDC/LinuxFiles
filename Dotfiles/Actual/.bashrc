@@ -494,7 +494,7 @@ function fixUpstream() {
 ### Helper: Copy Template
 # Argument 1: Template name
 function copyTemplate() {
-	copy "/home/david/LinuxFiles/Coding_Templates/$1" "."
+	copy "$HOME/GitHubRepos/LinuxFiles/Coding_Templates/$1" "."
 }
 
 ### C Programming
@@ -551,7 +551,7 @@ function openRules {
 # Print a copy of the Australian tournament ruleset
 # DISABLED, NOT IN USE
 # function printRules {
-# 	cat "/home/david/LinuxFiles/Scripts/SSF2/Aussie_SSF2_Ruleset.txt"
+# 	cat "$HOME/GitHubRepos/LinuxFiles/Scripts/SSF2/Aussie_SSF2_Ruleset.txt"
 # }
 
 # Run native SSF2

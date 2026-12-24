@@ -7,4 +7,4 @@
 - **apt lock:** Update Manager may hold it. Wait with `apt-get -o DPkg::Lock::Timeout=540`; don't kill it.
 - **First sudo change with no password rule yet:** `pkexec` shows a desktop password box, which works from a session with no terminal input.
 - **Claude Code installer** puts `claude` in `~/.local/bin`; `.profile` adds it to PATH.
-- **Dotfile deploy** needs this repo at `~/LinuxFiles`. Originals are moved to `~/originalDotFiles`.
+- **Dotfile deploy** needs this repo at `~/GitHubRepos/LinuxFiles`. Originals are moved to `~/originalDotFiles`.
