@@ -25,7 +25,7 @@ R
 sudo visudo -cf "$tmp/sudoers"
 sudo install -m 440 "$tmp/sudoers" "/etc/sudoers.d/zz-$ME-nopasswd"
 sudo install -m 644 "$tmp/polkit" "/etc/polkit-1/rules.d/49-$ME-nopasswd.rules"
-rm -rf "$tmp"
+trap 'rm -rf "$tmp"' EXIT  # later steps still download into it
 
 echo "== No screen lock"
 mkdir -p ~/.config/autostart
