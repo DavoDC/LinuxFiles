@@ -31,3 +31,4 @@
 - **GitHub:** `gh` installed, and the script offers `gh auth login` when you are not logged in (script). GitHub Desktop Plus is installed from its APT repo for reviewing and pushing commits (script). It has a desktop and a taskbar shortcut (script).
 - **Browser:** Google Chrome is the default, with desktop and taskbar shortcuts (script).
 - **Claude Code:** starts in auto mode, set in user settings; a project `defaultMode` would override it (script).
+- Sunshine host: `Scripts/sunshine/sunshine.sh <peer-ip> <iface>` installs it, restarts it after a quit or crash and firewalls it to one peer; `sunshine-cert.sh` and `sunshine-origin.sh` add a LAN name.

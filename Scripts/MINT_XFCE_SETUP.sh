@@ -66,7 +66,7 @@ xset_ xfce4-panel $T/square-icons bool true
 xset_ xsettings /Net/ThemeName string Mint-Y-Dark-Aqua
 xset_ xfwm4 /general/theme string Mint-Y-Dark-Aqua
 C=$(xfconf-query -c xfce4-panel -lv | awk '$2=="clock"{print $1; exit}')
-xset_ xfce4-panel $C/digital-time-font string 'Sans 13'
+xset_ xfce4-panel $C/digital-time-font string 'Sans 11'
 xset_ xfce4-panel $C/digital-date-font string 'Sans 11'
 xset_ xfce4-panel $C/digital-time-format string '%-I:%M %p'
 xset_ xfce4-panel $C/digital-date-format string '%a %d/%m/%Y'
@@ -85,7 +85,7 @@ R
 
 echo "== Packages: git, openssh-server, Node 24 (NodeSource repo)"
 sudo apt-get update
-sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest kitty xclip xdotool xcape gh
+sudo apt-get -o DPkg::Lock::Timeout=540 install -y git curl gnupg openssh-server jq python-is-python3 python3-pytest python3-numpy python3-scipy python3-sklearn kitty xclip xdotool xcape gh
 if [ -t 0 ] && ! gh auth status >/dev/null 2>&1; then
   echo "== GitHub login (needed to clone private repos and push)"
   gh auth login -h github.com -p https -w && gh auth setup-git
