@@ -99,6 +99,16 @@ if ! node -v 2>/dev/null | grep -q '^v24\.'; then
 fi
 [ -x ~/.local/bin/claude ] || curl -fsSL https://claude.ai/install.sh | bash
 
+echo "== Full speed: performance power profile, NVIDIA driver if the machine has an NVIDIA GPU"
+if command -v powerprofilesctl >/dev/null; then
+  powerprofilesctl set performance || echo "no performance profile on this machine"
+fi
+if lspci | grep -qiE '(vga|3d).*nvidia' && ! dpkg -l 'nvidia-driver-*' 2>/dev/null | grep -q '^ii'; then
+  # ubuntu-drivers picks prebuilt signed modules, so Secure Boot needs no key enrolment.
+  sudo ubuntu-drivers install
+  echo "NVIDIA driver installed: reboot to use it."
+fi
+
 if [ -n "${SSH_AUTHORIZED_KEY:-}" ]; then
   echo "== SSH: keys only"
   install -d -m 700 ~/.ssh
