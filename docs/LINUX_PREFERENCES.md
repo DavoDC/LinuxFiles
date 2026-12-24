@@ -28,4 +28,5 @@
 ## How setup work should be done
 - Every change to a machine goes into a script in `Scripts/`, safe to re-run, so the next machine is set up automatically.
 - Just do the fix, then show it working. Don't only explain it.
-- **GitHub:** `gh` installed, and the script offers `gh auth login` when you are not logged in (script).
+- **GitHub:** `gh` installed, and the script offers `gh auth login` when you are not logged in (script). GitHub Desktop Plus is installed from its APT repo for reviewing and pushing commits (script).
+- **Claude Code:** starts in auto mode, set in user settings; a project `defaultMode` would override it (script).

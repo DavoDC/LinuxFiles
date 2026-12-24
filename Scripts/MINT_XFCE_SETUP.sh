@@ -99,6 +99,14 @@ if ! node -v 2>/dev/null | grep -q '^v24\.'; then
 fi
 [ -x ~/.local/bin/claude ] || curl -fsSL https://claude.ai/install.sh | bash
 
+echo "== GitHub Desktop Plus"
+if ! dpkg -s desktop-plus >/dev/null 2>&1; then
+  curl -fsSL https://gpg.desktop-plus.org/public.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/desktop-plus.gpg
+  echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/desktop-plus.gpg] https://apt.desktop-plus.org/ stable main" | sudo tee /etc/apt/sources.list.d/desktop-plus.list >/dev/null
+  sudo apt-get update
+  sudo apt-get -o DPkg::Lock::Timeout=540 install -y desktop-plus
+fi
+
 echo "== Full speed: performance power profile, NVIDIA driver if the machine has an NVIDIA GPU"
 if command -v powerprofilesctl >/dev/null; then
   powerprofilesctl set performance || echo "no performance profile on this machine"
@@ -135,6 +143,12 @@ echo "== Dotfiles (includes start_claude)"
 if [ ! -L ~/.bashrc ]; then
   (cd "$REPO/Dotfiles" && bash CONFIGURE_DOTFILES.sh --configure --yes)
 fi
+
+echo "== Claude Code starts in auto mode"
+mkdir -p "$HOME/.claude"
+[ -s "$HOME/.claude/settings.json" ] || echo '{}' > "$HOME/.claude/settings.json"
+jq '.permissions.defaultMode = "auto"' "$HOME/.claude/settings.json" > "$tmp/claude-settings.json"
+cat "$tmp/claude-settings.json" > "$HOME/.claude/settings.json"
 
 echo "== Bluetooth tray icon: readable when Bluetooth is off"
 S=$(find /usr/share/icons/Adwaita -name bluetooth-disabled-symbolic.svg | head -1)
