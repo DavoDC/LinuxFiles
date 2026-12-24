@@ -10,6 +10,7 @@ My Linux dotfiles, configuration files, and utility scripts - version-controlled
 
 - **Dotfiles** - shell config (`.bashrc`, `.bash_aliases`, etc.)
 - **Scripts** - utility shell scripts for automation and setup
+- **Mint XFCE setup** - `bash Scripts/MINT_XFCE_SETUP.sh` sets up a fresh machine (no password after login, no screen lock, shortcuts, git, Node 24, Claude Code, optional key-only SSH). On the login screen, click the password box to get the show-password eye (or Alt+F8).
 - **Config files** - application settings and preferences
 
 ## Setup
